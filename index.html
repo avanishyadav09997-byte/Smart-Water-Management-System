@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A frontend demo dashboard for smart water usage monitoring.">
+  <title>AquaTrack | Smart Water Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AquaTrack home">
+        <span class="brand-icon">≈</span><span>Aqua<span class="brand-light">Track</span></span>
+      </a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#usage"><span>◷</span> Water usage</a>
+        <a class="nav-link" href="#devices"><span>⌁</span> Devices</a>
+        <a class="nav-link" href="#tips"><span>✧</span> Water tips</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">💧</span>
+          <strong>Every drop counts.</strong>
+          <p>Small changes today can protect tomorrow.</p>
+          <a href="#tips">Explore water tips →</a>
+        </div>
+        <div class="profile">
+          <div class="avatar">AY</div>
+          <div><strong>Avaneesh Yadav</strong><small>Project dashboard</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">WEDNESDAY, DECEMBER 03, 2026</p><h1>Water overview</h1></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> DEMO DATA</span>
+          <button class="icon-button" id="refreshButton" aria-label="Refresh demo values" title="Refresh demo values">↻</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good day, Avaneesh <span>✦</span></h2><p>Here’s a snapshot of your water system today.</p></div>
+        <div class="date-chip">⌑ &nbsp; Today</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Water statistics">
+        <article class="stat-card primary-stat">
+          <div class="stat-top"><span>Tank capacity</span><span class="stat-icon">▤</span></div>
+          <div class="stat-value"><strong id="capacityValue">1,000</strong><small>litres</small></div>
+          <div class="stat-foot"><span class="dot-blue"></span> Configured demo capacity</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Current water level</span><span class="stat-icon blue-icon">◉</span></div>
+          <div class="stat-value"><strong id="levelValue">720</strong><small>litres</small></div>
+          <div class="progress-track"><span id="levelProgress" style="width:72%"></span></div>
+          <div class="stat-foot"><strong id="levelPercent">72%</strong> of total capacity</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Today's usage</span><span class="stat-icon orange-icon">⌁</span></div>
+          <div class="stat-value"><strong id="usageValue">185</strong><small>litres</small></div>
+          <div class="stat-foot positive">↓ 8% <span>compared with yesterday</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Water saved</span><span class="stat-icon green-icon">✧</span></div>
+          <div class="stat-value"><strong id="savedValue">34</strong><small>litres</small></div>
+          <div class="stat-foot positive">This week <span>· demo estimate</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="usage">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONSUMPTION</p><h3>Water usage</h3></div>
+            <select id="periodSelect" aria-label="Chart period"><option value="week">This week</option><option value="month">This month</option></select>
+          </div>
+          <div class="chart-wrap"><canvas id="usageChart" aria-label="Water usage chart"></canvas></div>
+          <div class="chart-legend"><span><i class="legend-blue"></i> Water used (litres)</span><span class="chart-note">Illustrative sample data</span></div>
+        </article>
+
+        <article class="panel tank-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LIVE PREVIEW</p><h3>Tank status</h3></div><span class="status-badge"><i></i> Normal</span></div>
+          <div class="tank-visual">
+            <div class="tank-shell"><div class="tank-fill" id="tankFill"><span class="wave"></span></div><div class="tank-center"><strong id="tankPercent">72%</strong><small>FILLED</small></div></div>
+          </div>
+          <div class="tank-details"><span>0 L <b id="tankLitres">720 L</b> 1,000 L</span><div class="progress-track"><span id="tankProgress" style="width:72%"></span></div></div>
+          <p class="muted small">This visual uses simulated values and is not connected to a physical tank.</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel device-panel" id="devices">
+          <div class="panel-heading"><div><p class="eyebrow">CONNECTIONS</p><h3>Device status</h3></div><span class="offline-badge"><i></i> Not connected</span></div>
+          <div class="device-row"><div class="device-symbol">⌁</div><div class="device-copy"><strong>Water level sensor</strong><small>Hardware integration not configured</small></div><span class="device-state">Demo</span></div>
+          <div class="device-row"><div class="device-symbol pump-symbol">⏻</div><div class="device-copy"><strong>Water pump</strong><small>Manual control is a visual demo only</small></div><button class="toggle" id="pumpToggle" aria-pressed="false"><span></span></button></div>
+          <p class="notice" id="pumpNotice">Pump controls are disabled for real hardware. Toggle to preview the interface only.</p>
+        </article>
+        <article class="panel tips-panel" id="tips">
+          <div class="panel-heading"><div><p class="eyebrow">SUSTAINABILITY</p><h3>Water-saving tip</h3></div><span class="tip-spark">✦</span></div>
+          <div class="tip-content"><div class="tip-illustration">🌱</div><div><strong>Check for small leaks</strong><p>A slow drip can waste water over time. Check taps and visible pipes regularly.</p></div></div>
+          <button class="text-button" id="nextTip">Show another tip <span>→</span></button>
+        </article>
+      </section>
+      <footer>© 2026 AquaTrack · Frontend demonstration project <span>Designed by Avaneesh Yadav</span></footer>
+    </main>
+  </div>
+</body>
+</html>
