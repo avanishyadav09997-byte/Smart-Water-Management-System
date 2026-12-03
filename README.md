@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35816149/README.md)
+[README.md](https://avanishyadav09997-byte.github.io/Smart-Water-Management-System/)
 # AquaTrack – Smart Water Management System
 
 A responsive frontend demonstration dashboard for monitoring water usage and tank levels.
